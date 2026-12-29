@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buat Kila 🤍</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    min-height:100vh; display:flex; align-items:center; justify-content:center;
+    padding:24px; overflow-x:hidden; text-align:center;
+    font-family:Georgia, serif; color:#6b2d45;
+    background:linear-gradient(160deg,#ffe3ec,#ffc2d4);
+  }
+  #kado { cursor:pointer; }
+  #kado div { font-size:110px; animation:goyang 1.2s infinite; }
+  #surat {
+    display:none; width:100%; max-width:420px; padding:32px 24px;
+    background:#fff; border-radius:24px; box-shadow:0 10px 30px #d6336c33;
+  }
+  h1 { font-size:26px; margin-bottom:18px; }
+  #teks { font-size:17px; line-height:1.8; white-space:pre-wrap; }
+  .love { position:fixed; bottom:-40px; animation:naik 5s linear forwards; pointer-events:none; }
+  @keyframes goyang { 50% { transform:scale(1.1) rotate(5deg); } }
+  @keyframes naik { to { transform:translateY(-115vh) rotate(30deg); opacity:0; } }
+</style>
+</head>
+<body>
+
+<div id="kado">
+  <div>🎁</div>
+  <p>Ada sesuatu buat kamu,<br>pencet kadonya yaa</p>
+</div>
+
+<div id="surat">
+  <h1>Hai, Kila 🤍</h1>
+  <p id="teks"></p>
+</div>
+
+<script>
+const pesan = "akuu disinii hanya ingin mengucapkan terimakasih karena telah hadir dalam hidupku, terimakasih karena telah membuatku tersenyum dan tertawa. terimakasih karena telah begitu pengertian. terimakasih karena telah menjadi pendukung terbesarku. terimakasih karena telah peduli padaku. akuu sangat menghargaimu, akuu sayangg kamuu. 🤍🫶🏻😄";
+
+const huruf = Array.from(pesan);
+let i = 0;
+
+function ketik() {
+  if (i < huruf.length) {
+    document.getElementById("teks").textContent += huruf[i++];
+    setTimeout(ketik, 55);
+  }
+}
+
+function love() {
+  const el = document.createElement("span");
+  el.className = "love";
+  el.textContent = ["🤍","💗","💕","🌸"][Math.floor(Math.random()*4)];
+  el.style.left = Math.random()*90 + "vw";
+  el.style.fontSize = 16 + Math.random()*22 + "px";
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 5000);
+}
+
+document.getElementById("kado").onclick = function () {
+  this.style.display = "none";
+  document.getElementById("surat").style.display = "block";
+  ketik();
+  setInterval(love, 350);
+};
+</script>
+</body>
+</html>
